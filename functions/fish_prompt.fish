@@ -277,7 +277,7 @@ function fish_right_prompt
 end"
 
 else # one line prompt initialization
-    test "$tide_prompt_add_newline_before" = true && set -l add_newline '\0'
+    test "$tide_prompt_add_newline_before" = true && set -l add_newline '\n'
     math 5 -$tide_prompt_min_cols | read -l column_offset
     test $column_offset -ge 0 && set column_offset "+$column_offset"
 
@@ -298,7 +298,7 @@ function fish_prompt
         set -l top_left \$$prompt_var[1][1]
         set -q _tide_jj_variants[1] && set top_left (_tide_fit_jj $tide_prompt_min_cols \"\$top_left\" \"\$$prompt_var[1][2]\" \$_tide_jj_variants)
         math \$COLUMNS-(string length -V \"\$top_left\$$prompt_var[1][2]\")$column_offset | read -lx dist_btwn_sides
-        printf '%s' (string replace @PWD@ (_tide_pwd) $add_newline \$top_left'$color_normal ')
+        printf '%s' $add_newline(string replace @PWD@ (_tide_pwd) \$top_left'$color_normal ')
     end
 end
 
