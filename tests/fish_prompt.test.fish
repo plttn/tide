@@ -44,6 +44,25 @@ fish -i -c '
 # CHECK: no-render-on-resize
 # CHECK: render-after-cd
 
+# Sparse spacing puts a blank line before the one-line prompt, even on the
+# initial draw before any render has landed, and still no newline after it (an
+# extra line there shows up in VS Code's terminal).
+set -U tide_prompt_add_newline_before true
+fish -i -c '
+    false
+    fish_prompt | string collect -N | read -lz initial
+    string escape -- $initial
+    for i in (seq 1 50)
+        set -q _tide_repaint && break
+        sleep 0.01
+    end
+    fish_prompt | string collect -N | read -lz prompt
+    string escape -- $prompt
+' </dev/null
+# CHECK: \n{{$}}
+# CHECK: \n{{.*}}✘\ 1{{.*}}\ {{$}}
+set -U tide_prompt_add_newline_before false
+
 # Signal-unavailable fallback: a fake `kill` that always fails simulates a
 # sandbox that blocks signal delivery. `command kill` bypasses fish
 # functions (by design, same as the real code), so this has to be a real
