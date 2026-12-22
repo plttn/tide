@@ -11,6 +11,7 @@ type -q fisher || begin
     fisher install jorgebucaran/fisher
 end
 fisher install . >/dev/null
+fisher update . >/dev/null # Fisher 5 skips `install` when the plugin is already there, as in the cached HOME
 type -q mock || fisher install IlanCosman/clownfish
 fish tests/test_cleanup.fish
 fish tests/test_setup.fish
