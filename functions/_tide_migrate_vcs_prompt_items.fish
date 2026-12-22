@@ -20,6 +20,9 @@ function _tide_migrate_vcs_prompt_items
         end
 
         test "$items" = "$migrated_items"; and continue
-        set -U $var_name $migrated_items
+        # A global (e.g. set in config.fish) hides the universal, so update that instead
+        set -l scope -U
+        set -qg $var_name && set scope -g
+        set $scope $var_name $migrated_items
     end
 end

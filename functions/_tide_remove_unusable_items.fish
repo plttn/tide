@@ -1,4 +1,8 @@
 function _tide_remove_unusable_items --on-variable PATH
+    # Package managers never trigger Fisher's update event, so migrate here. This
+    # also covers the background --refresh, which rereads config.fish.
+    _tide_migrate_vcs_prompt_items
+
     # Remove tool-specific items for tools the machine doesn't have installed.
     #
     # Each lookup below walks every PATH directory, which is slow where PATH
