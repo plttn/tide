@@ -23,8 +23,8 @@ function fisher
 end
 _warned # CHECK: silent
 
-# Installed by something other than Fisher
+# Installed by something other than Fisher. Erasing also stops fish from
+# autoloading the real one again.
 functions --erase fisher
-set -p fish_function_path
-set -g fish_function_path (string match -v -- "$__fish_config_dir/functions" $fish_function_path)
+functions --query fisher || echo no fisher # CHECK: no fisher
 _warned # CHECK: silent
